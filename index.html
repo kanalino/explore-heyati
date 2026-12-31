@@ -25,13 +25,13 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 .tags{font-size:11px;color:#ffc15c;margin-top:8px}
 .actions{position:absolute;z-index:3;left:13px;bottom:112px;display:flex;flex-direction:column;gap:20px;align-items:center}
 .action{border:0;background:none;color:white;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;text-shadow:0 2px 5px #000}
-.action b{font-size:27px;font-weight:400}
+.action b{display:grid;place-items:center;width:29px;height:29px}.action b svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sound{position:absolute;z-index:4;top:75px;left:16px;width:39px;height:39px;border-radius:50%;border:1px solid #ffffff55;background:#0008;color:#fff;font-size:17px}
 .playmark{position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);font-size:55px;color:#fff9;display:none;pointer-events:none}
 .bottom{position:absolute;z-index:10;bottom:0;right:0;left:0;display:flex;justify-content:space-around;padding:13px 5px calc(13px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#080808 28%);pointer-events:none}
 .nav{display:flex;flex-direction:column;align-items:center;gap:5px;color:#aaa;font-size:10px}
-.nav b{font-size:21px;font-weight:400}
-.nav.active{color:#ffad22}
+.nav b{display:grid;place-items:center;width:25px;height:25px}.nav b svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav.active{color:#ffad22}.sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .counter{position:absolute;z-index:5;top:78px;right:17px;background:#0008;padding:6px 10px;border-radius:20px;font-size:11px}
 </style>
 </head>
@@ -43,26 +43,26 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 <video src="videos/video1.mp4" playsinline muted loop preload="auto"></video>
 <div class="counter">۱ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
-<div class="actions"><button class="action"><b>♡</b>پسندیدن</button><button class="action"><b>◌</b>اشتراک</button><button class="action"><b>⋯</b>بیشتر</button></div>
-<button class="sound">♩</button><div class="playmark">Ⅱ</div>
+<div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
+<button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 <section class="video-card">
 <video src="videos/video2.mp4" playsinline muted loop preload="metadata"></video>
 <div class="counter">۲ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
-<div class="actions"><button class="action"><b>♡</b>پسندیدن</button><button class="action"><b>◌</b>اشتراک</button><button class="action"><b>⋯</b>بیشتر</button></div>
-<button class="sound">♩</button><div class="playmark">Ⅱ</div>
+<div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
+<button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 <section class="video-card">
 <video src="videos/video3.mp4" playsinline muted loop preload="metadata"></video>
 <div class="counter">۳ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
-<div class="actions"><button class="action"><b>♡</b>پسندیدن</button><button class="action"><b>◌</b>اشتراک</button><button class="action"><b>⋯</b>بیشتر</button></div>
-<button class="sound">♩</button><div class="playmark">Ⅱ</div>
+<div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
+<button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 </main>
 <nav class="bottom">
-<div class="nav active"><b>⌂</b>اکسپلور</div><div class="nav"><b>⌕</b>جستجو</div><div class="nav"><b>＋</b>ارسال ویدئو</div><div class="nav"><b>♡</b>علاقه‌مندی</div><div class="nav"><b>♙</b>حساب من</div>
+<div class="nav active"><b><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></b>اکسپلور</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg></b>جستجو</div><div class="nav"><b>＋</b>ارسال ویدئو</div><div class="nav"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>علاقه‌مندی</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5"/></svg></b>حساب من</div>
 </nav>
 </div>
 <script>
