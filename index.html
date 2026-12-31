@@ -97,21 +97,21 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 <header><div class="brand">اکسپلور <span>هیئتی</span></div><div class="top-label">ویژه لحظه‌های ناب</div></header>
 <main class="feed" id="feed">
 <section class="video-card">
-<video src="videos/video1.mp4" playsinline loop preload="auto"></video>
+<video data-src="videos/video1.mp4" playsinline loop preload="none"></video>
 <div class="counter">۱ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
 <div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
 <button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 <section class="video-card">
-<video src="videos/video2.mp4" playsinline loop preload="metadata"></video>
+<video data-src="videos/video2.mp4" playsinline loop preload="none"></video>
 <div class="counter">۲ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
 <div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
 <button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 <section class="video-card">
-<video src="videos/video3.mp4" playsinline loop preload="metadata"></video>
+<video data-src="videos/video3.mp4" playsinline loop preload="none"></video>
 <div class="counter">۳ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
 <div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
@@ -167,8 +167,8 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 
     const card=template.cloneNode(true);
     const video=card.querySelector('video');
-    video.src=item.src;
-    video.preload='metadata';
+    video.dataset.src=item.src;
+    video.preload='none';
 
     const channel=card.querySelector('.channel');
     channel.textContent='';
@@ -217,7 +217,7 @@ function setLike(card,value){
  btn.setAttribute('aria-pressed',String(value));
  btn.setAttribute('aria-label',value?'برداشتن پسندیدن':'پسندیدن');
  localStorage.setItem(
-  'explore-like-'+card.querySelector('video').getAttribute('src'),
+  'explore-like-'+card.querySelector('video').dataset.src,
   value?'1':'0'
  );
 }
@@ -236,14 +236,35 @@ function toggleLike(card,animate=true){
  if(liked && animate) showHeart(card);
 }
 
+function activateVideo(v){
+ if(!v.getAttribute('src')){
+  const source=v.dataset.src;
+  if(!source) return;
+  v.setAttribute('src',source);
+  v.preload='auto';
+  v.load();
+ }
+}
+
+function deactivateVideo(v){
+ v.pause();
+ if(v.hasAttribute('src')){
+  v.removeAttribute('src');
+  v.load();
+ }
+}
+
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(e=>{
   const v=e.target.querySelector('video');
   if(e.isIntersecting && e.intersectionRatio>.65){
-   videos.forEach(x=>{if(x!==v)x.pause()});
+   videos.forEach(x=>{
+    if(x!==v) deactivateVideo(x);
+   });
+   activateVideo(v);
    v.play().catch(()=>{});
   }else{
-   v.pause();
+   deactivateVideo(v);
   }
  });
 },{threshold:[.65]});
@@ -266,7 +287,7 @@ cards.forEach((card,i)=>{
  card.appendChild(heart);
 
  const saved=localStorage.getItem(
-  'explore-like-'+v.getAttribute('src')
+  'explore-like-'+v.dataset.src
  )==='1';
  setLike(card,saved);
 
@@ -341,6 +362,7 @@ cards.forEach((card,i)=>{
 
 // Try autoplay with sound; browser may require first user interaction
 if(videos[0]){
+ activateVideo(videos[0]);
  videos[0].muted=false;
  videos[0].play().catch(()=>{});
 }
