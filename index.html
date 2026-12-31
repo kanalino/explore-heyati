@@ -33,6 +33,23 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 .nav b{display:grid;place-items:center;width:25px;height:25px}.nav b svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .nav.active{color:#ffad22}.sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .counter{position:absolute;z-index:5;top:78px;right:17px;background:#0008;padding:6px 10px;border-radius:20px;font-size:11px}
+
+.like-heart{
+ position:absolute;z-index:8;top:50%;left:50%;
+ transform:translate(-50%,-50%) scale(.2);
+ font-size:105px;color:#ff3158;opacity:0;
+ pointer-events:none;text-shadow:0 5px 30px #0008;
+}
+.like-heart.show{animation:heartPop .8s ease forwards}
+@keyframes heartPop{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+ 25%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
+ 55%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+}
+.action.liked{color:#ff3158}
+.action.liked b svg{fill:#ff3158;stroke:#ff3158}
+
 </style>
 </head>
 <body>
@@ -65,27 +82,97 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 <div class="nav active"><b><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></b>اکسپلور</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg></b>جستجو</div><div class="nav"><b>＋</b>ارسال ویدئو</div><div class="nav"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>علاقه‌مندی</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5"/></svg></b>حساب من</div>
 </nav>
 </div>
+
 <script>
 const cards=[...document.querySelectorAll('.video-card')];
 const videos=cards.map(c=>c.querySelector('video'));
+
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(e=>{
   const v=e.target.querySelector('video');
-  if(e.isIntersecting&&e.intersectionRatio>.65){videos.forEach(x=>{if(x!==v)x.pause()});v.play().catch(()=>{});}
-  else v.pause();
+  if(e.isIntersecting&&e.intersectionRatio>.65){
+   videos.forEach(x=>{if(x!==v)x.pause()});
+   v.play().catch(()=>{});
+  }else v.pause();
  });
 },{threshold:[.65]});
-cards.forEach(c=>observer.observe(c));
+
+function setLike(card, value){
+ const btn=card.querySelector('.action');
+ btn.classList.toggle('liked',value);
+ btn.setAttribute('aria-label',value?'برداشتن پسندیدن':'پسندیدن');
+ localStorage.setItem('explore-like-'+card.querySelector('video').getAttribute('src'),value?'1':'0');
+}
+
+function toggleLike(card, animate=true){
+ const btn=card.querySelector('.action');
+ const liked=!btn.classList.contains('liked');
+ setLike(card,liked);
+ if(liked && animate){
+  const heart=card.querySelector('.like-heart');
+  heart.classList.remove('show');
+  void heart.offsetWidth;
+  heart.classList.add('show');
+ }
+}
+
 cards.forEach((c,i)=>{
- const v=videos[i],sound=c.querySelector('.sound'),mark=c.querySelector('.playmark');
- sound.onclick=()=>{v.muted=!v.muted;sound.textContent=v.muted?'♩':'🔊'};
+ const v=videos[i];
+ const sound=c.querySelector('.sound');
+ const mark=c.querySelector('.playmark');
+ const likeBtn=c.querySelector('.action');
+
+ const heart=document.createElement('div');
+ heart.className='like-heart';
+ heart.textContent='♥';
+ c.appendChild(heart);
+
+ const saved=localStorage.getItem('explore-like-'+v.getAttribute('src'))==='1';
+ setLike(c,saved);
+
+ likeBtn.onclick=e=>{
+  e.stopPropagation();
+  toggleLike(c);
+ };
+
+ sound.onclick=e=>{
+  e.stopPropagation();
+  v.muted=!v.muted;
+  sound.innerHTML=v.muted
+   ? '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="m17 9 5 6m0-6-5 6"/></svg>'
+   : '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg>';
+ };
+
+ v.addEventListener('dblclick',e=>{
+  e.preventDefault();
+  toggleLike(c);
+ });
+
+ let lastTap=0;
+ v.addEventListener('touchend',()=>{
+  const now=Date.now();
+  if(now-lastTap<320){
+   toggleLike(c);
+   lastTap=0;
+  }else lastTap=now;
+ },{passive:true});
+
  c.addEventListener('click',e=>{
   if(e.target.closest('button'))return;
-  if(v.paused){v.play().catch(()=>{});mark.style.display='none';}
-  else{v.pause();mark.style.display='block';}
+  if(v.paused){
+   v.play().catch(()=>{});
+   mark.style.display='none';
+  }else{
+   v.pause();
+   mark.style.display='block';
+  }
  });
+
+ observer.observe(c);
 });
+
 if(videos[0])videos[0].play().catch(()=>{});
 </script>
+
 </body>
 </html>
