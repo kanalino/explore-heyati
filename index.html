@@ -63,6 +63,32 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
  stroke:currentColor;stroke-width:1.8;
  stroke-linecap:round;stroke-linejoin:round
 }
+
+.account-page{
+ position:absolute;inset:0;z-index:9;
+ background:#080808;padding:85px 20px 100px;
+ display:none;overflow-y:auto;
+}
+.account-page.active{display:block}
+.account-title{font-size:21px;font-weight:900;margin-bottom:25px}
+.account-card{
+ background:#171717;border:1px solid #ffffff12;
+ border-radius:18px;padding:20px;margin-bottom:18px;
+}
+.account-row{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 0;border-bottom:1px solid #ffffff12;gap:12px;
+}
+.account-row:last-child{border:0}
+.account-label{font-size:13px;color:#999}
+.account-value{font-size:14px;font-weight:bold;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.account-status{font-size:12px;color:#ffad22;line-height:2;margin-top:15px}
+.account-page .account-icon{
+ width:48px;height:48px;border-radius:14px;
+ background:#292929;color:#ffad22;
+ display:grid;place-items:center;margin-bottom:16px;
+}
+
 </style>
 </head>
 <body>
@@ -91,8 +117,34 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 <button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 </main>
+
+<section class="account-page" id="accountPage">
+ <div class="account-title">حساب کاربری</div>
+ <div class="account-card">
+  <div class="account-icon">
+   <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5"/>
+   </svg>
+  </div>
+  <div class="account-row">
+   <span class="account-label">نام اکانت</span>
+   <span class="account-value" id="accountName">در حال دریافت...</span>
+  </div>
+  <div class="account-row">
+   <span class="account-label">آیدی ایتا</span>
+   <span class="account-value" id="accountUsername">—</span>
+  </div>
+  <div class="account-row">
+   <span class="account-label">شناسه عددی</span>
+   <span class="account-value" id="accountId">—</span>
+  </div>
+  <div class="account-status" id="accountStatus">در حال اتصال به حساب ایتا...</div>
+ </div>
+</section>
+
 <nav class="bottom">
-<div class="nav active"><b><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></b>اکسپلور</div><div class="nav"><b>＋</b>ارسال ویدئو</div><div class="nav"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>علاقه‌مندی</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5"/></svg></b>حساب من</div>
+<div class="nav active" data-page="explore"><b><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></b>اکسپلور</div><div class="nav" data-page="upload"><b>＋</b>ارسال ویدئو</div><div class="nav" data-page="favorites"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>علاقه‌مندی</div><div class="nav" data-page="account"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5"/></svg></b>حساب من</div>
 </nav>
 </div>
 
@@ -242,6 +294,75 @@ if(videos[0]){
  videos[0].muted=false;
  videos[0].play().catch(()=>{});
 }
+
+
+const accountPage=document.getElementById('accountPage');
+const feed=document.getElementById('feed');
+const navItems=[...document.querySelectorAll('.nav')];
+
+function showPage(page){
+ if(page==='account'){
+  feed.style.display='none';
+  accountPage.classList.add('active');
+ }else if(page==='explore'){
+  accountPage.classList.remove('active');
+  feed.style.display='block';
+ }else{
+  return;
+ }
+ navItems.forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+ if(page==='explore'){
+  const visible=cards.find(c=>c.getBoundingClientRect().height>0 &&
+   c.getBoundingClientRect().top>=-10 &&
+   c.getBoundingClientRect().top<innerHeight/2);
+  if(visible){
+   const v=visible.querySelector('video');
+   v.play().catch(()=>{});
+  }
+ }
+}
+
+navItems.forEach(n=>{
+ n.addEventListener('click',()=>{
+  if(n.dataset.page==='account'||n.dataset.page==='explore'){
+   showPage(n.dataset.page);
+  }
+ });
+});
+
+function loadEitaaAccount(){
+ const name=document.getElementById('accountName');
+ const username=document.getElementById('accountUsername');
+ const id=document.getElementById('accountId');
+ const status=document.getElementById('accountStatus');
+
+ const user=window.Eitaa &&
+  Eitaa.WebApp &&
+  Eitaa.WebApp.initDataUnsafe &&
+  Eitaa.WebApp.initDataUnsafe.user;
+
+ if(!user){
+  name.textContent='—';
+  username.textContent='—';
+  id.textContent='—';
+  status.textContent='برای مشاهده اطلاعات حساب، برنامک را از داخل ایتا باز کن.';
+  return;
+ }
+
+ name.textContent=[
+  user.first_name,
+  user.last_name
+ ].filter(Boolean).join(' ') || '—';
+
+ username.textContent=user.username?'@'+user.username:'ندارد';
+ id.textContent=user.id ?? '—';
+ status.textContent='اطلاعات حساب ایتا دریافت شد.';
+}
+
+if(window.Eitaa && Eitaa.WebApp && Eitaa.WebApp.ready){
+ Eitaa.WebApp.ready();
+}
+loadEitaaAccount();
 
 </script>
 
