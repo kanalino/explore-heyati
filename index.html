@@ -29,7 +29,7 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 .sound{position:absolute;z-index:4;top:75px;left:16px;width:39px;height:39px;border-radius:50%;border:1px solid #ffffff55;background:#0008;color:#fff;font-size:17px}
 .playmark{position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);font-size:55px;color:#fff9;display:none;pointer-events:none}
 .bottom{position:absolute;z-index:10;bottom:0;right:0;left:0;display:flex;justify-content:space-around;padding:13px 5px calc(13px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#080808 28%);pointer-events:none}
-.nav{display:flex;flex-direction:column;align-items:center;gap:5px;color:#aaa;font-size:10px}
+.nav{pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:#aaa;font-size:10px}
 .nav b{display:grid;place-items:center;width:25px;height:25px}.nav b svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .nav.active{color:#ffad22}.sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .counter{position:absolute;z-index:5;top:78px;right:17px;background:#0008;padding:6px 10px;border-radius:20px;font-size:11px}
