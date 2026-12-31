@@ -92,7 +92,7 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 </section>
 </main>
 <nav class="bottom">
-<div class="nav active"><b><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></b>اکسپلور</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg></b>جستجو</div><div class="nav"><b>＋</b>ارسال ویدئو</div><div class="nav"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>علاقه‌مندی</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5"/></svg></b>حساب من</div>
+<div class="nav active"><b><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></b>اکسپلور</div><div class="nav"><b>＋</b>ارسال ویدئو</div><div class="nav"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>علاقه‌مندی</div><div class="nav"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5"/></svg></b>حساب من</div>
 </nav>
 </div>
 
@@ -179,52 +179,59 @@ cards.forEach((card,i)=>{
   updateSound(card);
  };
 
- let lastTouch=0;
- let suppressClickUntil=0;
 
- v.addEventListener('pointerup',e=>{
-  if(e.pointerType!=='touch')return;
+ let tapTimer=null;
+ let lastTap=0;
+ let downX=0,downY=0,moved=false;
+
+ card.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button'))return;
+  downX=e.clientX;
+  downY=e.clientY;
+  moved=false;
+ });
+
+ card.addEventListener('pointermove',e=>{
+  if(Math.abs(e.clientX-downX)>12 ||
+     Math.abs(e.clientY-downY)>12){
+   moved=true;
+  }
+ });
+
+ card.addEventListener('pointercancel',()=>{
+  moved=true;
+  lastTap=0;
+  if(tapTimer)clearTimeout(tapTimer);
+  tapTimer=null;
+ });
+
+ card.addEventListener('pointerup',e=>{
+  if(e.target.closest('button') || moved)return;
 
   const now=Date.now();
 
-  if(now-lastTouch<350){
+  if(lastTap && now-lastTap<350){
+   if(tapTimer)clearTimeout(tapTimer);
+   tapTimer=null;
+   lastTap=0;
    toggleLike(card);
-   lastTouch=0;
-   suppressClickUntil=now+650;
-  }else{
-   lastTouch=now;
-  }
-
-  if(!soundUnlocked){
-   soundUnlocked=true;
-   v.muted=false;
-   updateSound(card);
-   v.play().catch(()=>{});
-  }
- });
-
- v.addEventListener('dblclick',e=>{
-  if(e.pointerType==='touch')return;
-  if(Date.now()<suppressClickUntil)return;
-  e.preventDefault();
-  toggleLike(card);
- });
-
- card.addEventListener('click',e=>{
-  if(e.target.closest('button'))return;
-  if(Date.now()<suppressClickUntil){
-   e.preventDefault();
-   e.stopPropagation();
    return;
   }
 
-  if(v.paused){
-   v.play().catch(()=>{});
-   mark.style.display='none';
-  }else{
-   v.pause();
-   mark.style.display='block';
-  }
+  lastTap=now;
+
+  tapTimer=setTimeout(()=>{
+   tapTimer=null;
+   lastTap=0;
+
+   if(v.paused){
+    v.play().catch(()=>{});
+    mark.style.display='none';
+   }else{
+    v.pause();
+    mark.style.display='block';
+   }
+  },360);
  });
 
  observer.observe(card);
