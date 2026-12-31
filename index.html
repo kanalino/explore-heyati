@@ -2,78 +2,90 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080808">
 <title>اکسپلور هیئتی</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101010;color:#fff;
- font-family:Tahoma,Arial,sans-serif;
-}
-.app{max-width:520px;margin:auto;height:100dvh;position:relative;background:#151515;overflow:hidden}
-header{
- position:absolute;top:0;right:0;left:0;z-index:5;
- display:flex;align-items:center;justify-content:space-between;
- padding:17px 18px;
- background:linear-gradient(#000b,transparent);
-}
-.brand{font-size:19px;font-weight:900}
-.brand span{color:#f59e0b}
-.header-icon{font-size:22px}
-.feed{height:100%;position:relative}
-.empty{
- position:absolute;inset:0;display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;padding:30px;
- background:radial-gradient(ellipse at center,#292018 0%,#151515 65%);
-}
-.logo{
- width:92px;height:92px;border-radius:28px;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#ffb52e,#e45b08);
- box-shadow:0 10px 40px #e45b0840;
- font-size:43px;margin-bottom:24px;
-}
-.empty h2{font-size:22px;margin:0 0 12px}
-.empty p{font-size:13px;line-height:2;color:#aaa;margin:0;max-width:290px}
-.status{
- margin-top:25px;padding:10px 17px;border:1px solid #ffffff20;
- border-radius:30px;color:#f5a623;font-size:12px;
-}
-.bottom{
- position:absolute;bottom:0;right:0;left:0;z-index:5;
- display:flex;justify-content:space-around;align-items:center;
- padding:13px 8px calc(13px + env(safe-area-inset-bottom));
- background:linear-gradient(transparent,#090909 35%);
-}
-.nav{display:flex;flex-direction:column;align-items:center;gap:5px;color:#888;font-size:10px}
+html,body{margin:0;width:100%;height:100%;background:#080808;color:#fff;font-family:Tahoma,Arial,sans-serif;overflow:hidden}
+.app{height:100dvh;max-width:520px;margin:auto;position:relative;background:#080808;overflow:hidden}
+header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#000b,transparent);pointer-events:none}
+.brand{font-size:19px;font-weight:900;text-shadow:0 2px 8px #000}
+.brand span{color:#ffad22}
+.top-label{font-size:12px;color:#eee}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.video-card{height:100%;width:100%;position:relative;scroll-snap-align:start;background:#111;overflow:hidden}
+.video-card video{width:100%;height:100%;object-fit:cover;background:#111}
+.video-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000b);pointer-events:none}
+.info{position:absolute;z-index:2;bottom:86px;right:17px;left:78px;text-shadow:0 2px 7px #000}
+.channel{font-size:13px;font-weight:bold;margin-bottom:12px}
+.channel i{display:inline-block;width:7px;height:7px;background:#ffad22;border-radius:50%;margin-left:6px}
+.caption{font-size:14px;line-height:2}
+.tags{font-size:11px;color:#ffc15c;margin-top:8px}
+.actions{position:absolute;z-index:3;left:13px;bottom:112px;display:flex;flex-direction:column;gap:20px;align-items:center}
+.action{border:0;background:none;color:white;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;text-shadow:0 2px 5px #000}
+.action b{font-size:27px;font-weight:400}
+.sound{position:absolute;z-index:4;top:75px;left:16px;width:39px;height:39px;border-radius:50%;border:1px solid #ffffff55;background:#0008;color:#fff;font-size:17px}
+.playmark{position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);font-size:55px;color:#fff9;display:none;pointer-events:none}
+.bottom{position:absolute;z-index:10;bottom:0;right:0;left:0;display:flex;justify-content:space-around;padding:13px 5px calc(13px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#080808 28%);pointer-events:none}
+.nav{display:flex;flex-direction:column;align-items:center;gap:5px;color:#aaa;font-size:10px}
 .nav b{font-size:21px;font-weight:400}
 .nav.active{color:#ffad22}
+.counter{position:absolute;z-index:5;top:78px;right:17px;background:#0008;padding:6px 10px;border-radius:20px;font-size:11px}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="brand">اکسپلور <span>هیئتی</span></div>
- <div class="header-icon">⌕</div>
-</header>
-
-<main class="feed">
- <section class="empty">
-  <div class="logo">▶</div>
-  <h2>دنیای هیئت‌ها</h2>
-  <p>اینجا قراره بهترین ویدئوهای هیئتی، مداحی‌ها و لحظات ناب مذهبی رو تماشا کنی.</p>
-  <div class="status">در انتظار انتشار اولین ویدئو</div>
- </section>
+<header><div class="brand">اکسپلور <span>هیئتی</span></div><div class="top-label">ویژه لحظه‌های ناب</div></header>
+<main class="feed" id="feed">
+<section class="video-card">
+<video src="videos/video1.mp4" playsinline muted loop preload="auto"></video>
+<div class="counter">۱ از ۳</div>
+<div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div><div class="caption">یک لحظه ناب از حال‌وهوای هیئت ❤️</div><div class="tags">#هیئت #مداحی #محرم</div></div>
+<div class="actions"><button class="action"><b>♡</b>پسندیدن</button><button class="action"><b>◌</b>اشتراک</button><button class="action"><b>⋯</b>بیشتر</button></div>
+<button class="sound">♩</button><div class="playmark">Ⅱ</div>
+</section>
+<section class="video-card">
+<video src="videos/video2.mp4" playsinline muted loop preload="metadata"></video>
+<div class="counter">۲ از ۳</div>
+<div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div><div class="caption">از قاب هیئت؛ برای دل‌های عاشق 🖤</div><div class="tags">#عاشورا #عزاداری #یا_حسین</div></div>
+<div class="actions"><button class="action"><b>♡</b>پسندیدن</button><button class="action"><b>◌</b>اشتراک</button><button class="action"><b>⋯</b>بیشتر</button></div>
+<button class="sound">♩</button><div class="playmark">Ⅱ</div>
+</section>
+<section class="video-card">
+<video src="videos/video3.mp4" playsinline muted loop preload="metadata"></video>
+<div class="counter">۳ از ۳</div>
+<div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div><div class="caption">اینجا روایت دلدادگی به اهل‌بیت است.</div><div class="tags">#اکسپلور_هیئتی #اهل_بیت</div></div>
+<div class="actions"><button class="action"><b>♡</b>پسندیدن</button><button class="action"><b>◌</b>اشتراک</button><button class="action"><b>⋯</b>بیشتر</button></div>
+<button class="sound">♩</button><div class="playmark">Ⅱ</div>
+</section>
 </main>
-
 <nav class="bottom">
- <div class="nav active"><b>⌂</b>اکسپلور</div>
- <div class="nav"><b>⌕</b>جستجو</div>
- <div class="nav"><b>＋</b>ارسال ویدئو</div>
- <div class="nav"><b>♡</b>علاقه‌مندی</div>
- <div class="nav"><b>♙</b>حساب من</div>
+<div class="nav active"><b>⌂</b>اکسپلور</div><div class="nav"><b>⌕</b>جستجو</div><div class="nav"><b>＋</b>ارسال ویدئو</div><div class="nav"><b>♡</b>علاقه‌مندی</div><div class="nav"><b>♙</b>حساب من</div>
 </nav>
 </div>
+<script>
+const cards=[...document.querySelectorAll('.video-card')];
+const videos=cards.map(c=>c.querySelector('video'));
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  const v=e.target.querySelector('video');
+  if(e.isIntersecting&&e.intersectionRatio>.65){videos.forEach(x=>{if(x!==v)x.pause()});v.play().catch(()=>{});}
+  else v.pause();
+ });
+},{threshold:[.65]});
+cards.forEach(c=>observer.observe(c));
+cards.forEach((c,i)=>{
+ const v=videos[i],sound=c.querySelector('.sound'),mark=c.querySelector('.playmark');
+ sound.onclick=()=>{v.muted=!v.muted;sound.textContent=v.muted?'♩':'🔊'};
+ c.addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  if(v.paused){v.play().catch(()=>{});mark.style.display='none';}
+  else{v.pause();mark.style.display='block';}
+ });
+});
+if(videos[0])videos[0].play().catch(()=>{});
+</script>
 </body>
 </html>
