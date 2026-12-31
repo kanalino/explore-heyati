@@ -212,7 +212,11 @@ cards.forEach((card,i)=>{
 
  card.addEventListener('click',e=>{
   if(e.target.closest('button'))return;
-  if(Date.now()<suppressClickUntil)return;
+  if(Date.now()<suppressClickUntil){
+   e.preventDefault();
+   e.stopPropagation();
+   return;
+  }
 
   if(v.paused){
    v.play().catch(()=>{});
