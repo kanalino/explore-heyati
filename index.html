@@ -150,6 +150,55 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 </div>
 
 <script>
+(async()=>{
+
+// EXPLORE_DYNAMIC_FEED
+{
+ const dynamicFeed=document.getElementById('feed');
+
+ try{
+  const response=await fetch('videos.json',{cache:'no-store'});
+  if(response.ok){
+   const items=await response.json();
+   const template=dynamicFeed.querySelector('.video-card');
+
+   for(const item of items){
+    if(!item || !item.src) continue;
+
+    const card=template.cloneNode(true);
+    const video=card.querySelector('video');
+    video.src=item.src;
+    video.preload='metadata';
+
+    const channel=card.querySelector('.channel');
+    channel.textContent='';
+    const dot=document.createElement('i');
+    channel.appendChild(dot);
+    channel.appendChild(document.createTextNode(item.channel || 'اکسپلور هیئتی'));
+
+    if(item.caption){
+     const caption=document.createElement('div');
+     caption.className='caption';
+     caption.textContent=item.caption;
+     card.querySelector('.info').appendChild(caption);
+    }
+
+    dynamicFeed.appendChild(card);
+   }
+  }
+ }catch(error){
+  console.warn('Explore feed manifest unavailable:',error);
+ }
+
+ const totalCards=dynamicFeed.querySelectorAll('.video-card');
+ const faDigits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+ totalCards.forEach((card,index)=>{
+  const counter=card.querySelector('.counter');
+  if(counter) counter.textContent=faDigits(index+1)+' از '+faDigits(totalCards.length);
+ });
+}
+
+
 
 const cards=[...document.querySelectorAll('.video-card')];
 const videos=cards.map(c=>c.querySelector('video'));
@@ -365,6 +414,8 @@ if(window.Eitaa && Eitaa.WebApp && Eitaa.WebApp.ready){
 }
 loadEitaaAccount();
 
+
+})();
 </script>
 
 </body>
