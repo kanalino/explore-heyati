@@ -34,22 +34,35 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 .nav.active{color:#ffad22}.sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .counter{position:absolute;z-index:5;top:78px;right:17px;background:#0008;padding:6px 10px;border-radius:20px;font-size:11px}
 
+
 .like-heart{
  position:absolute;z-index:8;top:50%;left:50%;
+ width:125px;height:125px;
+ display:grid;place-items:center;
+ opacity:0;pointer-events:none;
  transform:translate(-50%,-50%) scale(.2);
- font-size:105px;color:#ff3158;opacity:0;
- pointer-events:none;text-shadow:0 5px 30px #0008;
+ filter:drop-shadow(0 4px 12px #0008);
 }
-.like-heart.show{animation:heartPop .8s ease forwards}
-@keyframes heartPop{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
- 25%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
- 55%{opacity:1;transform:translate(-50%,-50%) scale(1)}
- 100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+.like-heart svg{width:100%;height:100%;fill:#fff;stroke:none}
+.like-heart.show{animation:instagramHeart .85s ease forwards}
+@keyframes instagramHeart{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}
+ 18%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+ 35%{opacity:1;transform:translate(-50%,-50%) scale(.92)}
+ 52%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1)}
 }
 .action.liked{color:#ff3158}
 .action.liked b svg{fill:#ff3158;stroke:#ff3158}
-
+.sound{
+ display:grid;place-items:center;
+ border:1px solid #ffffff55;
+}
+.sound svg{
+ width:22px;height:22px;fill:none;
+ stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round
+}
 </style>
 </head>
 <body>
@@ -57,21 +70,21 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 <header><div class="brand">اکسپلور <span>هیئتی</span></div><div class="top-label">ویژه لحظه‌های ناب</div></header>
 <main class="feed" id="feed">
 <section class="video-card">
-<video src="videos/video1.mp4" playsinline muted loop preload="auto"></video>
+<video src="videos/video1.mp4" playsinline loop preload="auto"></video>
 <div class="counter">۱ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
 <div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
 <button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 <section class="video-card">
-<video src="videos/video2.mp4" playsinline muted loop preload="metadata"></video>
+<video src="videos/video2.mp4" playsinline loop preload="metadata"></video>
 <div class="counter">۲ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
 <div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
 <button class="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg></button><div class="playmark">Ⅱ</div>
 </section>
 <section class="video-card">
-<video src="videos/video3.mp4" playsinline muted loop preload="metadata"></video>
+<video src="videos/video3.mp4" playsinline loop preload="metadata"></video>
 <div class="counter">۳ از ۳</div>
 <div class="info"><div class="channel"><i></i>اکسپلور هیئتی</div></div>
 <div class="actions"><button class="action"><b><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b>پسندیدن</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></b>اشتراک</button><button class="action"><b><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></b>بیشتر</button></div>
@@ -84,81 +97,123 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 </div>
 
 <script>
+
 const cards=[...document.querySelectorAll('.video-card')];
 const videos=cards.map(c=>c.querySelector('video'));
+
+const soundOn = '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg>';
+const soundOff = '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="m17 9 5 6m0-6-5 6"/></svg>';
+
+function updateSound(card){
+ const v=card.querySelector('video');
+ card.querySelector('.sound').innerHTML=v.muted?soundOff:soundOn;
+}
+
+function setLike(card,value){
+ const btn=card.querySelector('.action');
+ btn.classList.toggle('liked',value);
+ btn.setAttribute('aria-pressed',String(value));
+ btn.setAttribute('aria-label',value?'برداشتن پسندیدن':'پسندیدن');
+ localStorage.setItem(
+  'explore-like-'+card.querySelector('video').getAttribute('src'),
+  value?'1':'0'
+ );
+}
+
+function showHeart(card){
+ const heart=card.querySelector('.like-heart');
+ heart.classList.remove('show');
+ void heart.offsetWidth;
+ heart.classList.add('show');
+}
+
+function toggleLike(card,animate=true){
+ const btn=card.querySelector('.action');
+ const liked=!btn.classList.contains('liked');
+ setLike(card,liked);
+ if(liked && animate) showHeart(card);
+}
 
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(e=>{
   const v=e.target.querySelector('video');
-  if(e.isIntersecting&&e.intersectionRatio>.65){
+  if(e.isIntersecting && e.intersectionRatio>.65){
    videos.forEach(x=>{if(x!==v)x.pause()});
    v.play().catch(()=>{});
-  }else v.pause();
+  }else{
+   v.pause();
+  }
  });
 },{threshold:[.65]});
 
-function setLike(card, value){
- const btn=card.querySelector('.action');
- btn.classList.toggle('liked',value);
- btn.setAttribute('aria-label',value?'برداشتن پسندیدن':'پسندیدن');
- localStorage.setItem('explore-like-'+card.querySelector('video').getAttribute('src'),value?'1':'0');
-}
+let soundUnlocked=false;
 
-function toggleLike(card, animate=true){
- const btn=card.querySelector('.action');
- const liked=!btn.classList.contains('liked');
- setLike(card,liked);
- if(liked && animate){
-  const heart=card.querySelector('.like-heart');
-  heart.classList.remove('show');
-  void heart.offsetWidth;
-  heart.classList.add('show');
- }
-}
-
-cards.forEach((c,i)=>{
+cards.forEach((card,i)=>{
  const v=videos[i];
- const sound=c.querySelector('.sound');
- const mark=c.querySelector('.playmark');
- const likeBtn=c.querySelector('.action');
+ const sound=card.querySelector('.sound');
+ const mark=card.querySelector('.playmark');
+ const likeBtn=card.querySelector('.action');
+
+ v.muted=false;
+ v.playsInline=true;
+ updateSound(card);
 
  const heart=document.createElement('div');
  heart.className='like-heart';
- heart.textContent='♥';
- c.appendChild(heart);
+ heart.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>';
+ card.appendChild(heart);
 
- const saved=localStorage.getItem('explore-like-'+v.getAttribute('src'))==='1';
- setLike(c,saved);
+ const saved=localStorage.getItem(
+  'explore-like-'+v.getAttribute('src')
+ )==='1';
+ setLike(card,saved);
 
  likeBtn.onclick=e=>{
   e.stopPropagation();
-  toggleLike(c);
+  toggleLike(card);
  };
 
  sound.onclick=e=>{
   e.stopPropagation();
   v.muted=!v.muted;
-  sound.innerHTML=v.muted
-   ? '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="m17 9 5 6m0-6-5 6"/></svg>'
-   : '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg>';
+  updateSound(card);
  };
 
- v.addEventListener('dblclick',e=>{
-  e.preventDefault();
-  toggleLike(c);
+ let lastTouch=0;
+ let suppressClickUntil=0;
+
+ v.addEventListener('pointerup',e=>{
+  if(e.pointerType!=='touch')return;
+
+  const now=Date.now();
+
+  if(now-lastTouch<350){
+   toggleLike(card);
+   lastTouch=0;
+   suppressClickUntil=now+650;
+  }else{
+   lastTouch=now;
+  }
+
+  if(!soundUnlocked){
+   soundUnlocked=true;
+   v.muted=false;
+   updateSound(card);
+   v.play().catch(()=>{});
+  }
  });
 
- let lastTap=0;
- v.addEventListener('touchend',()=>{
-  const now=Date.now();
-  if(now-lastTap<320){
-   toggleLike(c);
-   lastTap=0;
-  }else lastTap=now;
- },{passive:true});
+ v.addEventListener('dblclick',e=>{
+  if(e.pointerType==='touch')return;
+  if(Date.now()<suppressClickUntil)return;
+  e.preventDefault();
+  toggleLike(card);
+ });
 
- c.addEventListener('click',e=>{
+ card.addEventListener('click',e=>{
   if(e.target.closest('button'))return;
+  if(Date.now()<suppressClickUntil)return;
+
   if(v.paused){
    v.play().catch(()=>{});
    mark.style.display='none';
@@ -168,10 +223,15 @@ cards.forEach((c,i)=>{
   }
  });
 
- observer.observe(c);
+ observer.observe(card);
 });
 
-if(videos[0])videos[0].play().catch(()=>{});
+// Try autoplay with sound; browser may require first user interaction
+if(videos[0]){
+ videos[0].muted=false;
+ videos[0].play().catch(()=>{});
+}
+
 </script>
 
 </body>
