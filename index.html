@@ -90,6 +90,7 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 }
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js"></script>
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 </head>
 <body>
@@ -203,6 +204,12 @@ header{position:absolute;z-index:10;top:0;left:0;right:0;padding:17px 18px;displ
 const cards=[...document.querySelectorAll('.video-card')];
 const videos=cards.map(c=>c.querySelector('video'));
 
+videos.forEach(v=>{
+ if(v.dataset.src){
+  v.poster=videoPaths(v).poster;
+ }
+});
+
 const soundOn = '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg>';
 const soundOff = '<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="m17 9 5 6m0-6-5 6"/></svg>';
 
@@ -236,37 +243,125 @@ function toggleLike(card,animate=true){
  if(liked && animate) showHeart(card);
 }
 
-function activateVideo(v){
- if(!v.getAttribute('src')){
-  const source=v.dataset.src;
-  if(!source) return;
-  v.setAttribute('src',source);
-  v.preload='auto';
-  v.load();
+const hlsPlayers = new Map();
+
+function videoPaths(v){
+ const source=v.dataset.src;
+ const name=source.split('/').pop().replace(/\.mp4$/i,'');
+ return {
+  mp4:'videos/optimized/'+name+'.mp4',
+  hls:'media/hls/'+name+'/master.m3u8',
+  poster:'media/thumbs/'+name+'.jpg'
+ };
+}
+
+function activateVideo(v,preloadOnly=false){
+ const paths=videoPaths(v);
+
+ if(v.dataset.loaded==='1') return;
+
+ v.poster=paths.poster;
+ v.preload=preloadOnly?'auto':'auto';
+ v.dataset.loaded='1';
+
+ if(window.Hls && Hls.isSupported()){
+  const hls=new Hls({
+   enableWorker:true,
+   maxBufferLength:preloadOnly?4:12,
+   maxMaxBufferLength:preloadOnly?4:18,
+   backBufferLength:5,
+   maxBufferSize:8*1000*1000
+  });
+
+  hlsPlayers.set(v,hls);
+
+  hls.on(Hls.Events.ERROR,(event,data)=>{
+   if(data.fatal){
+    hls.destroy();
+    hlsPlayers.delete(v);
+    v.removeAttribute('src');
+    v.dataset.loaded='';
+    v.src=paths.mp4;
+    v.dataset.loaded='1';
+    v.load();
+
+    if(v.dataset.active==='1'){
+     const ready=()=>{
+      v.removeEventListener('canplay',ready);
+      if(v.dataset.active==='1') v.play().catch(()=>{});
+     };
+     if(v.readyState>=2){
+      v.play().catch(()=>{});
+     }else{
+      v.addEventListener('canplay',ready);
+     }
+    }
+   }
+  });
+
+  hls.loadSource(paths.hls);
+  hls.attachMedia(v);
+  return;
+ }
+
+ if(v.canPlayType('application/vnd.apple.mpegurl')){
+  v.src=paths.hls;
+ }else{
+  v.src=paths.mp4;
+ }
+
+ v.load();
+}
+
+function playVideo(v){
+ v.dataset.active='1';
+ activateVideo(v);
+ if(v.readyState>=2){
+  v.play().catch(()=>{});
+ }else{
+  v.addEventListener('canplay',function ready(){
+   v.removeEventListener('canplay',ready);
+   if(v.dataset.active==='1') v.play().catch(()=>{});
+  });
  }
 }
 
 function deactivateVideo(v){
+ v.dataset.active='0';
  v.pause();
+
+ const hls=hlsPlayers.get(v);
+ if(hls){
+  hls.destroy();
+  hlsPlayers.delete(v);
+ }
+
  if(v.hasAttribute('src')){
   v.removeAttribute('src');
-  v.load();
  }
+
+ v.dataset.loaded='';
+ v.load();
 }
 
 const observer=new IntersectionObserver(entries=>{
- entries.forEach(e=>{
-  const v=e.target.querySelector('video');
-  if(e.isIntersecting && e.intersectionRatio>.65){
-   videos.forEach(x=>{
-    if(x!==v) deactivateVideo(x);
-   });
-   activateVideo(v);
-   v.play().catch(()=>{});
-  }else{
-   deactivateVideo(v);
-  }
+ const active=entries.find(e=>e.isIntersecting && e.intersectionRatio>.65);
+
+ if(!active) return;
+
+ const current=active.target.querySelector('video');
+ const index=videos.indexOf(current);
+ const next=videos[index+1] || null;
+
+ videos.forEach(v=>{
+  if(v!==current && v!==next) deactivateVideo(v);
  });
+
+ playVideo(current);
+
+ if(next){
+  activateVideo(next,true);
+ }
 },{threshold:[.65]});
 
 let soundUnlocked=false;
@@ -362,9 +457,8 @@ cards.forEach((card,i)=>{
 
 // Try autoplay with sound; browser may require first user interaction
 if(videos[0]){
- activateVideo(videos[0]);
  videos[0].muted=false;
- videos[0].play().catch(()=>{});
+ playVideo(videos[0]);
 }
 
 
